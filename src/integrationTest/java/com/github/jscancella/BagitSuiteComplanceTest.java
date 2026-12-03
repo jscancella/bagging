@@ -25,7 +25,7 @@ import com.github.jscancella.domain.Bag;
 import com.github.jscancella.domain.Version;
 
 /**
- * Runs against the bagit-conformance-suite vendored into this repository.
+ * Runs against the bagit-conformance-suite repo
  */
 public class BagitSuiteComplanceTest extends TempFolderTest {
   private static final Logger logger = LoggerFactory.getLogger(BagitSuiteComplanceTest.class);
@@ -36,7 +36,7 @@ public class BagitSuiteComplanceTest extends TempFolderTest {
   @BeforeAll
   public static void setupOnce() throws IOException{
     if(!Files.exists(complianceRepoRootDir)){
-      throw new IOException("bagit-conformance-suite was not found; it is vendored in this repository, so this usually means an incomplete checkout.");
+      throw new IOException("bagit-conformance-suite was not found; It should have been downloaded via the gradle task cloneConformanceSuite!");
     }
     Files.walkFileTree(complianceRepoRootDir, visitor);
   }

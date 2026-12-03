@@ -251,9 +251,7 @@ One of the inspirations for writing this library was to create a simple to use i
 
 All platforms need JDK 21+. The integration tests run against the
 [bagit-conformance-suite](https://github.com/libraryofcongress/bagit-conformance-suite), which is
-vendored into the `bagit-conformance-suite` directory of this repository, so no network access or
-`git` clone is needed to build. See `bagit-conformance-suite/README.md` for the upstream commit it
-was taken from; refreshing it is a manual step.
+cloned into the `bagit-conformance-suite` directory of this repository; refreshing it is a manual step.
 
 #### Windows Development Notes
 * Install JDK 21+

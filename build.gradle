@@ -28,6 +28,15 @@ dependencies {
   testImplementation 'org.bouncycastle:bcprov-jdk15on:1.70'
 }
 
+//The bagit-conformance-suite is checksummed over the exact bytes, so we must force clone to not change anything
+tasks.register('cloneConformanceSuite', Exec) {
+  group = 'verification'
+  description = "Clones the bagit-conformance-suite if it doesn't exist"
+  final File location = file('bagit-conformance-suite')
+  onlyIf { !location.exists() }
+  commandLine 'git', 'clone', '--config', 'core.autocrlf=false', 'https://github.com/LibraryOfCongress/bagit-conformance-suite.git', location.absolutePath
+}
+
 testing {
   suites {
     withType(JvmTestSuite).configureEach {
@@ -51,11 +60,12 @@ testing {
       targets.all {
         testTask.configure {
           description = 'Runs the integration tests against the bagit-conformance-suite.'
+          dependsOn 'cloneConformanceSuite'
 
           // The suite is read from the filesystem at runtime rather than from
           // the classpath, so Gradle cannot infer it. Without declaring it the
           // tests report UP-TO-DATE even when a fixture changes.
-          inputs.dir('bagit-conformance-suite')
+          inputs.files(fileTree('bagit-conformance-suite') {exclude '.git/**'})
             .withPropertyName('conformanceSuite')
             .withPathSensitivity(PathSensitivity.RELATIVE)
         }
