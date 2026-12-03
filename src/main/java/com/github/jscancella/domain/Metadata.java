@@ -100,7 +100,6 @@ public final class Metadata {
   /**
    * Programmatically and dynamically create metadata
    */
-  @SuppressWarnings({"PMD.BeanMembersShouldSerialize"})
   public static final class MetadataBuilder {
     private final Map<String, List<String>> map = new HashMap<>();
     private List<SimpleImmutableEntry<String, String>> list = new ArrayList<>();

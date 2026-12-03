@@ -24,7 +24,7 @@ import com.github.jscancella.hash.BagitChecksumNameMapping;
 /**
  * Used to conveniently create a bag programmatically and incrementally
  */
-@SuppressWarnings({ "PMD.TooManyMethods", "PMD.BeanMembersShouldSerialize" })
+@SuppressWarnings({"PMD.TooManyMethods"})
 public final class BagBuilder {
   private static final Logger logger = LoggerFactory.getLogger(BagBuilder.class);
   private static final ResourceBundle messages = ResourceBundle.getBundle("MessageBundle");
@@ -186,7 +186,7 @@ public final class BagBuilder {
    * @return the set of manifests for the bag
    * @throws IOException if unable to write the tag manifests
    */
-  @SuppressWarnings({"PMD.AvoidInstantiatingObjectsInLoops", "PMD.AvoidProtectedMethodInFinalClassNotExtending"})
+   @SuppressWarnings({"PMD.ProtectedMemberInFinalClass"})
   protected Set<Manifest> createTagManifests() throws IOException {
     final Set<Manifest> manifests = new HashSet<>();
 
@@ -203,7 +203,6 @@ public final class BagBuilder {
     return manifests;
   }
 
-  @SuppressWarnings("PMD.AvoidInstantiatingObjectsInLoops")
   private Set<Manifest> createPayloadManifests() throws IOException {
     final Set<Manifest> manifests = new HashSet<>();
     logger.debug("building payload manifests");

@@ -37,7 +37,7 @@ public interface Hasher {
   void update(final byte[] bytes);
   
   /**
-   * @return the checksum of the streamed file. If no file has been streamed, returns a default hash.
+   * {@return the checksum of the streamed file. If no file has been streamed, returns a default hash.}
    */
   String getHash();
   
@@ -47,7 +47,7 @@ public interface Hasher {
   void reset();
   
   /**
-   * @return the bagit formatted version of the algorithm name. For example if the hasher implements MD5, it would return md5 as the name. 
+   * {@return the bagit formatted version of the algorithm name. For example if the hasher implements MD5, it would return md5 as the name.}
    */
   String getBagitAlgorithmName();
 }

@@ -13,7 +13,7 @@ It currently supports version 0.93 through 1.0.
 |Documentation|[![javadoc.io](https://img.shields.io/badge/javadoc.io-latest-blue.svg?maxAge=31556926)](http://www.javadoc.io/doc/com.github.jscancella/bagging)|
 
 ## Requirements
-* minimum Java 17
+* minimum Java 21
 * gradle (for development only)
 
 ## Documentation
@@ -186,7 +186,7 @@ We strive to try and maintain 90% or better code coverage knowing that testing l
 
 #### Testing (conformance-suite)
 Because there are many test cases for using the BagIt specification correctly, the Library of Congress decided to create a suite of known issues as well as canonical basic bags for each specification version. These test cases are stored in a git repository and can be found at https://github.com/libraryofcongress/bagit-conformance-suite.git
-We use these test cases to ensure we are correctly adhering to the BagIt specification.  
+We use these test cases to ensure we are correctly adhering to the BagIt specification. Because this has not changed in 5 years *as of Dec 2026) it has now been vendored here for easier use during integration testing. 
 
 ## Frequently asked questions (FAQ)
 #### BagIt, bag, bagit, Bagger, Bagging names are all so similar. Why?!
@@ -249,49 +249,30 @@ There is a very active community around digital archiving. One of which is The D
 ## Technical Reference
 One of the inspirations for writing this library was to create a simple to use interface for creating, reading, writing, verifying, and linting BagIt specification bags. The coding therefore tries to adhere with the best practices in [Effective Java by Joshua Bloch](https://www.amazon.com/Effective-Java-Joshua-Bloch/dp/0134685997) as well as experiences from the team members.
 
+All platforms need JDK 21+. The integration tests run against the
+[bagit-conformance-suite](https://github.com/libraryofcongress/bagit-conformance-suite), which is
+vendored into the `bagit-conformance-suite` directory of this repository, so no network access or
+`git` clone is needed to build. See `bagit-conformance-suite/README.md` for the upstream commit it
+was taken from; refreshing it is a manual step.
+
 #### Windows Development Notes
-* Install JDK 8+
+* Install JDK 21+
 * while gradle may work running from your IDE this has not been tested and isn't really supported. Instead run all gradle commands from the commandline using the `gradlew.bat` script root directory. git-bash seems to generally work, but sometimes crashes for unknown reasons.
-* Before submitting a pull request run `./gradlew.bat clean check` and there are no errors.
+* Before submitting a pull request run `./gradlew.bat clean check` and check there are no errors.
 
 #### Mac Development Notes
-* Install JDK 8+
+* Install JDK 21+
 * while gradle may work running from your IDE this has not been tested and isn't really supported. Instead run all gradle commands from the commandline using the `gradlew` script root directory.
-* Before submitting a pull request run `./gradlew.bat clean check` and there are no errors.
+* Before submitting a pull request run `./gradlew clean check` and check there are no errors.
 
 #### Linux Development Notes
-* Install JDK 8+
+* Install JDK 21+
 * while gradle may work running from your IDE this has not been tested and isn't really supported. Instead run all gradle commands from the commandline using the `gradlew` script root directory.
-* Before submitting a pull request run `./gradlew.bat clean check` and there are no errors.
+* Before submitting a pull request run `./gradlew clean check` and check there are no errors.
 
 #### Building a release
-Make sure you have setup your `gradle.properties` file and have distributed your gpg key
-* install gnupg
-* generate a key `gpg --full-generate-key`
-* export your key `gpg --export-secret-keys -o C:\Users\John\secring.gpg`
-* upload your key to various keyservers
-  * `gpg --keyserver hkp://pool.sks-keyservers.net --send-keys DF5644DC`
-  * `gpg --keyserver http://keyserver.ubuntu.com --send-keys DF5644DC`
-  * `gpg --keyserver https://keys.openpgp.org --send-keys DF5644DC`
-  * `gpg --keyserver http://pgp.mit.edu --send-keys DF5644DC`
-* setup your `gradle.properties file`
-```
-signing.keyId=<LAST 8 NUMBERS of ID>
-signing.password=<PASSWORD YOU USED DURING CREATION>
-signing.secretKeyRingFile=C:\\Users\\John\\secring.gpg
-
-ossrhUsername=<JIRA USERNAME FOR OSS. See https://issues.sonatype.org/browse/OSSRH-55497>
-ossrhPassword=<JIRA PASSWORD>
-```
-
-Now actually upload the new version
-* run `./gradlew publish -Pversion="<VERSION YOU ARE CALLING THIS RELEASE>"`
-* sign in to https://oss.sonatype.org/
-* The following is an abreviated version of https://central.sonatype.org/pages/releasing-the-deployment.html
-  * Go to the "staging repositories" (naviagation on the left)
-  * Find the artifact you just uploaded and click "close" button at the top of the page
-  * Allow time for nexus to go through its automated checking
-  * click "release" button at the top of page
+The version number is supplied at build time with `-Pversion="<VERSION YOU ARE CALLING THIS
+RELEASE>"`; without it the build defaults to `0.0.0-SNAPSHOT`.
 
 ## Roadmap for this library
 * Maintain interoperability with the [BagIt specification](https://tools.ietf.org/html/rfc8493).

@@ -25,7 +25,7 @@ import com.github.jscancella.domain.Bag;
 import com.github.jscancella.domain.Version;
 
 /**
- * This class assumes that the compliance test suite repo has been cloned and is available locally
+ * Runs against the bagit-conformance-suite vendored into this repository.
  */
 public class BagitSuiteComplanceTest extends TempFolderTest {
   private static final Logger logger = LoggerFactory.getLogger(BagitSuiteComplanceTest.class);
@@ -36,13 +36,13 @@ public class BagitSuiteComplanceTest extends TempFolderTest {
   @BeforeAll
   public static void setupOnce() throws IOException{
     if(!Files.exists(complianceRepoRootDir)){
-      throw new IOException("bagit-conformance-suite git repo was not found, did you clone it?");
+      throw new IOException("bagit-conformance-suite was not found; it is vendored in this repository, so this usually means an incomplete checkout.");
     }
     Files.walkFileTree(complianceRepoRootDir, visitor);
   }
   
   /*
-   * The structure of the bagit-compliance git repo is </br>
+   * The structure of the bagit-conformance-suite is </br>
    * bagit specification version</br>
    * |  valid bags (These bags are valid bags according to the version specification)</br>
    * |  invalid bags (These bags are NOT valid bags according to the version specification)</br>
@@ -69,7 +69,7 @@ public class BagitSuiteComplanceTest extends TempFolderTest {
   }
   
   /*
-   * The structure of the bagit-compliance git repo is </br>
+   * The structure of the bagit-conformance-suite is </br>
    * bagit specification version</br>
    * |  valid bags (These bags are valid bags according to the version specification)</br>
    * |  invalid bags (These bags are NOT valid bags according to the version specification)</br>
@@ -104,7 +104,7 @@ public class BagitSuiteComplanceTest extends TempFolderTest {
   }
   
   /*
-   * The structure of the bagit-compliance git repo is </br>
+   * The structure of the bagit-conformance-suite is </br>
    * bagit specification version</br>
    * |  valid bags (These bags are valid bags according to the version specification)</br>
    * |  invalid bags (These bags are NOT valid bags according to the version specification)</br>
@@ -143,7 +143,7 @@ public class BagitSuiteComplanceTest extends TempFolderTest {
   }
   
   /*
-   * The structure of the bagit-compliance git repo is </br>
+   * The structure of the bagit-conformance-suite is </br>
    * bagit specification version</br>
    * |  valid bags (These bags are valid bags according to the version specification)</br>
    * |  invalid bags (These bags are NOT valid bags according to the version specification)</br>

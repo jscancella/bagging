@@ -39,7 +39,6 @@ public enum FetchReader {;//using enum to enforce singleton
    * @throws MaliciousPathException if the path was crafted to point outside the bag directory
    * @throws InvalidBagitFileFormatException if the fetch format does not follow the bagit specification
    */
-  @SuppressWarnings("PMD.AvoidInstantiatingObjectsInLoops")
   public static List<FetchItem> readFetch(final Path fetchFile, final Charset encoding, final Path bagRootDir, final Version version) throws IOException{
     logger.info(messages.getString("reading_fetch_file"), fetchFile);
     final List<FetchItem> itemsToFetch = new ArrayList<>();

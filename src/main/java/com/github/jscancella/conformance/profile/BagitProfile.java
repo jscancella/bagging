@@ -14,7 +14,6 @@ import com.github.jscancella.domain.internal.EclipseGenerated;
  * An immutable object for all the bagit profile fields. 
  * A bagit profile is used to ensure the bag contains all required elements and optional elements specified
  */
-@SuppressWarnings({"PMD.UseConcurrentHashMap", "PMD.TooManyFields"})
 public class BagitProfile {
   //required elements
   private final URI bagitProfileIdentifier;

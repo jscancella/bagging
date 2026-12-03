@@ -17,6 +17,8 @@ public enum AcceptableVersionsNodeDeserializer {
   private static final Logger logger = LoggerFactory.getLogger(AcceptableVersionsNodeDeserializer.class);
   
   /**
+   * Reads the "Accept-Bagit-Version" array and adds each version to the builder's list of acceptable bagit versions.
+   * 
    * @param node the json node to parse
    * @param builder the bagit profile builder
    */

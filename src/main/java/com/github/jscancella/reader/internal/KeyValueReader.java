@@ -37,7 +37,6 @@ public enum KeyValueReader {;//using enum to enforce singleton
    * @throws IOException if there was a problem reading the file
    * @throws InvalidBagMetadataException if the file does not conform to pattern of key value
    */
-  @SuppressWarnings("PMD.AvoidInstantiatingObjectsInLoops")
   public static List<SimpleImmutableEntry<String, String>> 
     readKeyValuesFromFile(final Path file, final String splitRegex, final Charset charset) throws IOException{
     

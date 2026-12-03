@@ -1,2 +1,7 @@
 
 * text=auto eol=lf
+
+# The conformance suite bags are checksummed over their exact bytes, and some
+# tag files intentionally use CRLF. Normalizing line endings here would change
+# those bytes and break manifest validation.
+bagit-conformance-suite/** -text

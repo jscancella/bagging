@@ -7,7 +7,17 @@ import java.nio.file.Paths;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
+import com.github.jscancella.exceptions.HasherInitializationException;
+import com.github.jscancella.hash.standard.AbstractMessageDigestHasher;
+import com.github.jscancella.hash.standard.MD5Hasher;
+
 public class StandardHasherTest {
+  @Test
+  public void testAbstractGetters(){
+    MD5Hasher hasher = (MD5Hasher) BagitChecksumNameMapping.get("md5");
+    Assertions.assertEquals("md5", hasher.getBagitAlgorithmName());
+    Assertions.assertEquals("MD5", hasher.getMessageDigestName());
+  }
   
   @Test
   public void testResetBeforeHashingFile() throws Exception{

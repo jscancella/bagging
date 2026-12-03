@@ -9,7 +9,7 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * Used to create a bagit profile programmatically and incrementally
  */
-@SuppressWarnings({"PMD.TooManyMethods", "PMD.TooManyFields", "PMD.BeanMembersShouldSerialize", "PMD.LinguisticNaming"})
+@SuppressWarnings({"PMD.TooManyMethods"})
 public class BagitProfileBuilder {
   private URI bagitProfileIdentifier;
   private String sourceOrganization = "";

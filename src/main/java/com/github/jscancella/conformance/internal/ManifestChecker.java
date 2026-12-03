@@ -32,8 +32,6 @@ import com.github.jscancella.reader.internal.ManifestReader;
  * Part of the BagIt conformance suite. 
  * This checker checks for various problems related to the manifests in a bag.
  */
-//TODO refactor to remove PMD warnings
-@SuppressWarnings({"PMD.TooManyMethods", "PMD.GodClass"})
 public enum ManifestChecker {;// using enum to enforce singleton
   private static final Logger logger = LoggerFactory.getLogger(ManifestChecker.class);
   private static final ResourceBundle messages = ResourceBundle.getBundle("MessageBundle");

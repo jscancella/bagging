@@ -383,8 +383,7 @@ public final class Bag {
 	  
 	  return updatedTagManifests;
   }
-  
-  @SuppressWarnings("PMD.AvoidInstantiatingObjectsInLoops")
+
   private Set<Manifest> writeManifests(final Path writeTo, final Set<Manifest> manifests) throws IOException{
     final Set<Manifest> newTagManifests = new HashSet<>();
 

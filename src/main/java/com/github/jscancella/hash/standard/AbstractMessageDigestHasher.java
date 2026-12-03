@@ -8,7 +8,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import java.util.Formatter;
+import java.util.HexFormat;
 
 import com.github.jscancella.exceptions.HasherInitializationException;
 import com.github.jscancella.hash.Hasher;
@@ -39,7 +39,7 @@ public abstract class AbstractMessageDigestHasher implements Hasher{
   public String hash(final Path path) throws IOException{
     reset();
     updateMessageDigest(path, messageDigestInstance);
-    return formatMessageDigest(messageDigestInstance);
+    return HexFormat.of().formatHex(messageDigestInstance.digest());
   }
   
   private static void updateMessageDigest(final Path path, final MessageDigest messageDigest) throws IOException{
@@ -54,19 +54,9 @@ public abstract class AbstractMessageDigestHasher implements Hasher{
     }
   }
   
-  private static String formatMessageDigest(final MessageDigest messageDigest){
-    try(Formatter formatter = new Formatter()){
-      for (final byte b : messageDigest.digest()) {
-        formatter.format("%02x", b);
-      }
-      
-      return formatter.toString();
-    }
-  }
-  
   @Override
   public String getHash(){
-    return formatMessageDigest(messageDigestInstance);
+    return HexFormat.of().formatHex(messageDigestInstance.digest());
   }
 
   @Override
@@ -94,7 +84,7 @@ public abstract class AbstractMessageDigestHasher implements Hasher{
   }
 
   /**
-   * @return the message digest name
+   * {@return the message digest name}
    */
   public String getMessageDigestName() {
     return messageDigestName;

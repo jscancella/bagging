@@ -153,8 +153,7 @@ public enum BagProfileChecker {;//using enum to enforce singleton
       throw new MetatdataValueIsNotRepeatableException(messages.getString("metadata_value_not_repeatable_error"), bagInfoEntryRequirement.getKey());
     }
   }
-  
-  @SuppressWarnings("PMD.AvoidInstantiatingObjectsInLoops")
+
   private static void requiredManifestsExist(final Set<Manifest> manifests, final List<String> requiredManifestTypes, final boolean isPayloadManifest) throws RequiredManifestNotPresentException{
     final Set<String> manifestTypesPresent = new HashSet<>();
     logger.debug(messages.getString("check_required_manifests_present"));
@@ -180,7 +179,6 @@ public enum BagProfileChecker {;//using enum to enforce singleton
   }
   
   //must only contain a single zero byte file in the data directory
-  @SuppressWarnings("PMD.AvoidLiteralsInIfCondition")
   private static void dataDirectoryMustBeEmpty(final Path rootDir, final boolean dataDirMustBeEmpty) throws IOException, DataDirectoryMustBeEmptyException {
     logger.debug(messages.getString("checking_data_dir_is_empty"), rootDir);
     if(dataDirMustBeEmpty) {

@@ -26,7 +26,6 @@ public enum BagInfoNodeDeserializer {
    * @param rootNode the json node to parse
    * @param builder the bagit profile builder
    */
-  @SuppressWarnings("PMD.AvoidInstantiatingObjectsInLoops")
   public static void parseBagInfo(final JsonNode rootNode, final BagitProfileBuilder builder){
     final JsonNode bagInfoNode = rootNode.get("Bag-Info");
     if(bagInfoNode != null && !(bagInfoNode instanceof NullNode)) {

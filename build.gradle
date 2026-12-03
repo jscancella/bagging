@@ -1,28 +1,19 @@
 plugins {
-  id 'java'
-  
-  //these have to be in the main project for now see:
-  //https://discuss.gradle.org/t/how-do-i-include-buildscript-block-from-external-gradle-script/7016/2
-  id "com.github.nbaztec.coveralls-jacoco" version "1.2.20" 
-  id "de.aaschmid.cpd" version "3.5"
-  id "org.ajoberstar.grgit" version "5.3.3"
-  id "com.github.spotbugs" version "6.5.4"
-  id 'info.solidsoft.pitest' version '1.19.0'
-  id "com.dorongold.task-tree" version "4.0.1"
+  id 'java-library'
+  id 'jacoco'
+  id 'pmd'
+  id 'com.github.spotbugs' version '6.5.15'
+  id 'de.aaschmid.cpd' version '3.5'
+  id 'com.dorongold.task-tree' version '4.0.1'
 }
-apply from: 'eclipse.gradle'
-apply from: 'maven-central.gradle'
-apply from: 'code-quality.gradle'
-apply from: 'message-bundle.gradle'
 
-sourceCompatibility = 17
-targetCompatibility = 17
+group = 'com.github.jscancella'
+version = providers.gradleProperty('version').getOrElse('0.0.0-SNAPSHOT')
 
-project.group = "com.github.jscancella"
-
-if(project.version == "unspecified"){
-  String now = new Date().format( 'MMM-dd-yyyy_HH-mm-ss' )
-  project.version = "1.0.0-${now}-SNAPSHOT"
+java {
+  toolchain {
+    languageVersion = JavaLanguageVersion.of(21)
+  }
 }
 
 repositories {
@@ -33,47 +24,200 @@ dependencies {
   implementation 'org.slf4j:slf4j-api:2.0.17'
   implementation 'com.fasterxml.jackson.core:jackson-core:2.21.3'
   implementation 'com.fasterxml.jackson.core:jackson-databind:2.21.3'
-    
-  testImplementation 'org.junit.jupiter:junit-jupiter:5.14.4'
-  testImplementation 'org.springframework.boot:spring-boot-starter-logging:3.5.14'
+
   testImplementation 'org.bouncycastle:bcprov-jdk15on:1.70'
-  testImplementation 'org.kamranzafar:jtar:2.3'
 }
 
-test { 
-  useJUnitPlatform()
-  testLogging {
-    events "passed", "skipped", "failed"
+testing {
+  suites {
+    withType(JvmTestSuite).configureEach {
+      useJUnitJupiter('5.14.4')
+
+      dependencies {
+        // Every suite needs an slf4j binding or its log output silently vanishes.
+        runtimeOnly 'ch.qos.logback:logback-classic:1.5.32'
+      }
+    }
+
+    integrationTest(JvmTestSuite) {
+      dependencies {
+        implementation project()
+        implementation project.sourceSets.test.output
+
+        // slf4j-api is an `implementation` dependency of main, so `project()` does not
+        // put it on this compile classpath, and BagitSuiteComplanceTest logs directly.
+        implementation 'org.slf4j:slf4j-api:2.0.17'
+      }
+      targets.all {
+        testTask.configure {
+          description = 'Runs the integration tests against the bagit-conformance-suite.'
+
+          // The suite is read from the filesystem at runtime rather than from
+          // the classpath, so Gradle cannot infer it. Without declaring it the
+          // tests report UP-TO-DATE even when a fixture changes.
+          inputs.dir('bagit-conformance-suite')
+            .withPropertyName('conformanceSuite')
+            .withPathSensitivity(PathSensitivity.RELATIVE)
+        }
+      }
+    }
   }
+}
+
+tasks.withType(Test).configureEach {
+  testLogging {
+    events 'passed', 'skipped', 'failed'
+  }
+  //keep handy for when debugging issues and you want gradle to print the test outputs
+  //showStandardStreams = true
+}
+
+// ---------------------------------------------------------------------------
+// Internationalization message bundle
+//
+// Validates that every key is well formed, unique, and actually referenced from
+// the Java sources. 
+// ---------------------------------------------------------------------------
+tasks.register('checkMessageBundle') {
+  group = 'verification'
+  description = 'Checks that all message bundle entries are used and that there are no duplicates.'
+
+  final FileCollection bundles = layout.files(fileTree(dir: 'src/main/resources', include: '**/MessageBundle*.properties'))
+  final FileCollection javaSources = sourceSets.main.allJava
+  final Provider<RegularFile> marker = layout.buildDirectory.file('checkMessageBundle/message-bundle-ok.txt')
+
+  inputs.files(bundles).withPropertyName('messageBundles')
+  inputs.files(javaSources).withPropertyName('javaSources')
+  outputs.file(marker)
+
+  doLast {
+    final String allSourceText = javaSources.collect { File source -> source.getText('UTF-8') }.join('\n')
+    bundles.each { File bundle ->
+      final Set<String> keys = new HashSet<>()
+      bundle.eachLine('UTF-8') { String line ->
+        //ignore comments and blank lines
+        if (!line.trim() || line.trim().startsWith('#')) { return }
+        //check line is well formed <key> = <value>
+        final String[] keyValue = line.split('=', 2)
+        if (keyValue.length != 2 || keyValue[1].isEmpty()) {
+          throw new GradleException(
+            "Line [${line}] in file [${bundle}] is not a valid entry for the internationalization message bundle!")
+        }
+        //check there aren't duplicates
+        if (!keys.add(keyValue[0])) {
+          throw new GradleException(
+            "Internationalization message bundle contains duplicate key [${keyValue[0]}]!")
+        }
+        //check the key is actually used in the source code
+        if (!allSourceText.contains(keyValue[0])) {
+          throw new GradleException(
+            "${keyValue[0]} is listed in the internationalization message bundle but never actually used!")
+        }
+      }
+    }
+
+    //create an output file for gradle to use for skipping work that is already completed
+    final File markerFile = marker.get().asFile
+    markerFile.parentFile.mkdirs()
+    markerFile.text = 'ok'
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Code quality
+// ---------------------------------------------------------------------------
+tasks.named('javadoc', Javadoc) {
+  options.addBooleanOption('html5', true)
+}
+
+pmd {
+  ruleSetConfig = resources.text.fromFile('config/pmd/ruleset.xml')
+  toolVersion = '7.29.0'
+}
+
+cpdCheck {
+  source = sourceSets.main.allJava
+  minimumTokenCount = 60
   reports {
+    text.required = true
+    xml.required = true
+  }
+}
+
+spotbugs {
+  excludeFilter = layout.projectDirectory.file('config/spotbugs/exclude.xml')
+}
+
+tasks.named('spotbugsMain') {
+  reports.create('html') {
+    required = true
+    outputLocation = layout.buildDirectory.file('reports/spotbugs/main/spotbugs.html')
+  }
+}
+
+// Static analysis is only enforced on main; the test and integration sources are exempt.
+tasks.withType(Pmd).configureEach { enabled = name == 'pmdMain' }
+tasks.withType(com.github.spotbugs.snom.SpotBugsTask).configureEach { enabled = name == 'spotbugsMain' }
+
+// Coverage is measured across both the unit and the integration suites. `dependsOn`
+// alone does not contribute execution data, which is why `executionData` is set too.
+// The exec files are globbed rather than derived from the Test tasks because
+// `executionData(TaskCollection)` iterates the task container eagerly, which Gradle
+// forbids while a task is being created.
+tasks.withType(JacocoReportBase).configureEach {
+  dependsOn tasks.withType(Test)
+  executionData.setFrom(fileTree(layout.buildDirectory.dir('jacoco')).matching { include '*.exec' })
+}
+
+tasks.named('jacocoTestReport', JacocoReport) {
+  // Built from the source set directly so the exclusions apply without an
+  // afterEvaluate block.
+  classDirectories.setFrom(
+    sourceSets.main.output.classesDirs.asFileTree.matching {
+      exclude [
+        'com/github/jscancella/exceptions/**',
+        'com/github/jscancella/conformance/exceptions/**',
+      ]
+    })
+
+  reports {
+    xml.required = true
     html.required = true
   }
-  //testLogging.showStandardStreams = true
 }
 
-import org.ajoberstar.grgit.*
-task cloneConformanceSuite(){
-  group "Verification"
-  description "Download the bagit-conformance-suite if it doesn't exist."
-  File location = file("${project.projectDir}/bagit-conformance-suite")
-  outputs.dir(location)
-  
-  onlyIf { !location.exists() }
-  doLast{
-      Grgit.clone(dir: location, 
-                  uri: 'https://github.com/libraryofcongress/bagit-conformance-suite.git')
+tasks.named('jacocoTestCoverageVerification', JacocoCoverageVerification) {
+  violationRules {
+    rule {
+      element = 'CLASS'
+      excludes = [
+        'com.github.jscancella.exceptions.*',
+        'com.github.jscancella.conformance.exceptions.*',
+        'com.github.jscancella.internal.PathUtils',       // mostly Windows-only branches
+        'com.github.jscancella.hash.standard.SHA384Hasher', // identical to the other SHA hashers
+      ]
+      limit {
+        counter = 'CLASS'
+        minimum = 0.80
+      }
+      limit {
+        counter = 'LINE'
+        minimum = 0.80
+      }
+      limit {
+        counter = 'METHOD'
+        minimum = 0.80
+      }
     }
+  }
 }
 
-task updateConformanceSuite(){
-  group "Verification"
-  description "Update the bagit-conformance-suite if needed."
-  File location = file("${project.projectDir}/bagit-conformance-suite")
-  outputs.dir(location)
-  
-  onlyIf { location.exists() }
-  doLast{
-      Grgit grgit = Grgit.open(dir: location)
-      grgit.pull()
-    }
-}
+//wire everything together so we can do everything with `./gradlew check`
+// The pmd, cpd, and spotbugs plugins wire their own tasks into `check`; remaining are required to be manually added
+tasks.named('check') {
+  dependsOn tasks.named('integrationTest'),
+    tasks.named('jacocoTestReport'),
+    tasks.named('jacocoTestCoverageVerification'),
+    tasks.named('javadoc'),
+    tasks.named('checkMessageBundle')
+}

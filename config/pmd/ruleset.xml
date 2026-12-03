@@ -19,6 +19,7 @@
         <exclude name="LambdaCanBeMethodReference" /> <!-- for readability I don't want to be forced to use method reference -->
         <exclude name="LongVariable"/> <!-- I would rather have long variable names that are descriptive -->
         <exclude name="ShortClassName"/> <!-- because it thinks "Bag" is too short -->
+        <exclude name="LocalVariableDeclarationShouldBeAtStartOfBlock"/> <!-- I don't agree with this style -->
     </rule>
     <rule ref="category/java/codestyle.xml/MethodNamingConventions">
         <properties>
