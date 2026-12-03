@@ -18,6 +18,8 @@ public enum DataDirEmptyNodeDeserializer {
   private static final Logger logger = LoggerFactory.getLogger(DataDirEmptyNodeDeserializer.class);
   
   /**
+   * Reads the "Data-Empty" node from bagit profile.
+   * 
    * @param node the json node to parse
    * @param builder the bagit profile builder
    */

@@ -18,6 +18,8 @@ public enum AllowedTagFilesNodeDeserializer {
   private static final Logger logger = LoggerFactory.getLogger(AllowedTagFilesNodeDeserializer.class);
   
   /**
+   * Reads the "Tag-files-Allowed" node from bagit profile.
+   * 
    * @param node the json node to parse
    * @param builder the bagit profile builder
    */

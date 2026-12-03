@@ -113,82 +113,82 @@ public class BagitProfile {
   }
 
   /**
-   * @return the URI where the Profile file is available, and will have the same value as the "BagIt-Profile-Identifier" tag in bag-info.txt
+   * {@return the URI where the Profile file is available, and will have the same value as the "BagIt-Profile-Identifier" tag in bag-info.txt}
    */
   public URI getBagitProfileIdentifier(){
     return bagitProfileIdentifier;
   }
 
   /**
-   * @return taken from the reserved tags defined in [RFC8493] section 2.2.2.
+   * {@return taken from the reserved tags defined in [RFC8493] section 2.2.2.}
    */
   public String getSourceOrganization(){
     return sourceOrganization;
   }
 
   /**
-   * @return taken from the reserved tags defined in [RFC8493] section 2.2.2.
+   * {@return taken from the reserved tags defined in [RFC8493] section 2.2.2.}
    */
   public String getExternalDescription(){
     return externalDescription;
   }
 
   /**
-   * @return the version of the bagit profile specification. 
+   * {@return the version of the bagit profile specification. 
    * Since the tag was introduced after version [v1.1.0], any profile not explicitly defining BagIt-Profile-Version 
-   * should be treated as conforming to version [1.1.0] of this specification.
+   * should be treated as conforming to version [1.1.0] of this specification.}
    */
   public String getVersion(){
     return version;
   }
 
   /**
-   * @return the version of this profile
+   * {@return the version of this profile}
    */
   public String getBagitProfileVersion(){
     return bagitProfileVersion;
   }
 
   /**
-   * @return as defined in [RFC8493] section 2.2.2,
+   * {@return as defined in [RFC8493] section 2.2.2}
    */
   public String getContactName(){
     return contactName;
   }
 
   /**
-   * @return as defined in [RFC8493] section 2.2.2,
+   * {@return as defined in [RFC8493] section 2.2.2}
    */
   public String getContactEmail(){
     return contactEmail;
   }
 
   /**
-   * @return as defined in [RFC8493] section 2.2.2,
+   * {@return as defined in [RFC8493] section 2.2.2}
    */
   public String getContactPhone(){
     return contactPhone;
   }
 
   /**
-   * @return Specifies which tags are required, etc. in bag-info.txt
+   * {@return Specifies which tags are required, etc. in bag-info.txt}
    */
   public Map<String, BagInfoRequirement> getBagInfoRequirements(){
     return Collections.unmodifiableMap(bagInfoRequirements);
   }
 
   /**
-   * @return Each manifest type in LIST is required. The list contains the type of manifest (not the complete filename), e.g. ["sha1", "md5"]. 
+   * {@return Each manifest type in LIST is required. The list contains the type of manifest (not the complete filename), e.g. ["sha1", "md5"]. }
    */
   public List<String> getManifestTypesRequired(){
     return Collections.unmodifiableList(manifestTypesRequired);
   }
 
   /**
-   * @return  If specified, only the manifest types in LIST are permitted. 
+   * {@return  If specified, only the manifest types in LIST are permitted. 
    * The list contains the type of manifest (not the complete filename), e.g. ["sha1", "md5"]. 
    * When specified along with Manifests-Required, Manifests-Allowed must include at least all of the manifest types listed in Manifests-Required. 
-   * If not specified, all manifest types are permitted.
+   * If not specified, all manifest types are permitted.}
    * 
    *  @since bagitprofile version 1.3.0
    */
@@ -197,14 +197,14 @@ public class BagitProfile {
   }
 
   /**
-   * @return A fetch.txt file is allowed within the bag. Default: true
+   * {@return A fetch.txt file is allowed within the bag. Default: true}
    */
   public boolean isFetchFileAllowed(){
     return fetchFileAllowed;
   }
   
   /**
-   * @return the fetch.txt file is required to be in the bag
+   * {@return the fetch.txt file is required to be in the bag}
    * @since bagitprofile version 1.4.0
    */
   public boolean isFetchFileRequired() {
@@ -212,7 +212,7 @@ public class BagitProfile {
   }
   
   /**
-   * @return the data directory in the bag must be empty. Default: false
+   * {@return the data directory in the bag must be empty. Default: false}
    * @since bagitprofile version 1.4.0
    */
   public boolean isDataDirMustBeEmpty() {
@@ -220,41 +220,41 @@ public class BagitProfile {
   }
 
   /**
-   * @return Allow, forbid or require serialization of Bags. Default is optional. 
+   * {@return Allow, forbid or require serialization of Bags. Default is optional. }
    */
   public Serialization getSerialization(){
     return serialization;
   }
 
   /**
-   * @return A list of MIME types acceptable as serialized formats. E.g. "application/zip". 
+   * {@return A list of MIME types acceptable as serialized formats. E.g. "application/zip". 
    * If serialization has a value of required or optional, at least one value is needed. 
-   * If serialization is forbidden, this has no meaning. 
+   * If serialization is forbidden, this has no meaning. }
    */
   public List<String> getAcceptableMIMESerializationTypes(){
     return Collections.unmodifiableList(acceptableMIMESerializationTypes);
   }
 
   /**
-   * @return A list of BagIt version numbers that will be accepted. At least one version is required. 
+   * {@return A list of BagIt version numbers that will be accepted. At least one version is required. }
    */
   public List<String> getAcceptableBagitVersions(){
     return Collections.unmodifiableList(acceptableBagitVersions);
   }
 
   /**
-   * @return Each tag manifest type in LIST is required. 
-   * The list contains the type of manifest (not the complete filename), e.g. ["sha1", "md5"]. 
+   * {@return Each tag manifest type in LIST is required. 
+   * The list contains the type of manifest (not the complete filename), e.g. ["sha1", "md5"]. }
    */
   public List<String> getTagManifestTypesRequired(){
     return Collections.unmodifiableList(tagManifestTypesRequired);
   }
 
   /**
-   * @return  If specified, only the tag manifest types in LIST are permitted. 
+   * {@return  If specified, only the tag manifest types in LIST are permitted. 
    * The list contains the type of manifest (not the complete filename), e.g. ["sha1", "md5"]. 
    * When specified along with Tag-Manifests-Required, Tag-Manifests-Allowed must include at least all of the tag manifest 
-   * types listed in Tag-Manifests-Required. If not specified, all tag manifest types are permitted.
+   * types listed in Tag-Manifests-Required. If not specified, all tag manifest types are permitted.}
    * 
    *  @since bagitprofile version 1.3.0
    */
@@ -263,26 +263,26 @@ public class BagitProfile {
   }
 
   /**
-   * @return  A list of a tag files that must be included in a conformant Bag. 
+   * {@return  A list of a tag files that must be included in a conformant Bag. 
    * Entries are full path names relative to the Bag base directory. 
    * As per [RFC8493] section 2.2.4, these tag files need not be listed in tag manifiest files. 
    * Tag-Files-Required SHOULD NOT include bag-info.txt (which is always required), 
    * nor any required manifest files, which instead are required by Manifests-Required and Tag-Manifests-Required.
-   * Every file in Tag-Files-Required must also be present in Tag-Files-Allowed. 
+   * Every file in Tag-Files-Required must also be present in Tag-Files-Allowed. }
    */
   public List<String> getTagFilesRequired(){
     return Collections.unmodifiableList(tagFilesRequired);
   }
 
   /**
-   * @return  A list of tag files that MAY be included in a conformant Bag. 
+   * {@return  A list of tag files that MAY be included in a conformant Bag. 
    * Entries are either full path names relative to the bag base directory or path name patterns in 
    * which asterisks can represent zero or more characters (c.f. glob(7)).
    * If Tag-Files-Allowed is not provided, its value is assumed to be ['*'], i.e. all tag files are allowed.
    * As per [RFC8493] section 2, these tag files need not be listed in tag manifest files. 
    * Tag-Files-Required SHOULD NOT include bag-info.txt (which is always required), nor any required manifest files, 
    * which instead are required by Manifests-Required and Tag-Manifests-Required.
-   * At least all the tag files listed in Tag-Files-Required must be in included in Tag-Files-Allowed. 
+   * At least all the tag files listed in Tag-Files-Required must be in included in Tag-Files-Allowed. }
    * 
    * @since bagitprofile version 1.3.0
    */

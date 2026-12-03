@@ -21,6 +21,13 @@ public class FileCountAndTotalSizeVistor extends SimpleFileVisitor<Path> {
   private long totalSize;
   private long count;
 
+  /**
+   * Visit all the files in the bagit bag and calculate the count and total size (PayloadOxum)
+   */
+  public FileCountAndTotalSizeVistor(){
+    super();
+  }
+
   @Override
   public FileVisitResult visitFile(final Path path, final BasicFileAttributes attrs) throws IOException{
     count++;
@@ -32,14 +39,14 @@ public class FileCountAndTotalSizeVistor extends SimpleFileVisitor<Path> {
   }
 
   /**
-   * @return the number of files in the path
+   * {@return the number of files in the path}
    */
   public long getCount() {
     return count;
   }
 
   /**
-   * @return the total file size in bytes in the path
+   * {@return the total file size in bytes in the path}
    */
   public long getTotalSize() {
     return totalSize;

@@ -18,6 +18,8 @@ public enum RequiredTagManifestNodeDeserializer {
   private static final Logger logger = LoggerFactory.getLogger(RequiredTagManifestNodeDeserializer.class);
   
   /**
+   * Reads the "Tag-Manifests-Required" node from bagit profile.
+   * 
    * @param node the json node to parse
    * @param builder the bagit profile builder
    */

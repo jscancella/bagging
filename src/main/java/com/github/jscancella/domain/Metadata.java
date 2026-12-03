@@ -91,7 +91,7 @@ public final class Metadata {
   }
   
   /**
-   * @return true if this metadata contains no entries
+   * {@return true if this metadata contains no entries}
    */
   public boolean isEmpty(){
     return list.isEmpty();
@@ -176,7 +176,7 @@ public final class Metadata {
     }
     
     /**
-     * @return create the metadata object
+     * {@return create the metadata object}
      */
     public Metadata build() {
       return new Metadata(map, list);
@@ -184,7 +184,7 @@ public final class Metadata {
   }
 
   /**
-   * @return get a map version of the metadata
+   * {@return get a map version of the metadata}
    */
   public Map<String, List<String>> getMap(){
     return map;

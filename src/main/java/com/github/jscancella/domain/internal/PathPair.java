@@ -22,14 +22,14 @@ public final class PathPair {
   }
 
   /**
-   * @return the full path
+   * {@return the full path}
    */
   public Path getPayloadFile(){
     return payloadFile;
   }
 
   /**
-   * @return the relative path
+   * {@return the relative path}
    */
   public String getRelativeLocation(){
     return relativeLocation;

@@ -15,6 +15,8 @@ public final class ManifestEntry {
   private final String checksum; //checksum of the physical location
   
   /**
+   * A single line in a manifest, containing the payload location and the hash(checksum).
+   * 
    * @param physicalLocation the location on disk
    * @param relativeLocation the location in the bag relative to the base directory
    * @param checksum the generated checksum
@@ -26,21 +28,21 @@ public final class ManifestEntry {
   }
 
   /**
-   * @return the location on disk
+   * {@return the location on disk}
    */
   public Path getPhysicalLocation(){
     return physicalLocation;
   }
 
   /**
-   * @return the location in a manifest
+   * {@return the location in a manifest}
    */
   public Path getRelativeLocation(){
     return relativeLocation;
   }
 
   /**
-   * @return the generated checksum over the bytes in the file
+   * {@return the generated checksum over the bytes in the file}
    */
   public String getChecksum(){
     return checksum;

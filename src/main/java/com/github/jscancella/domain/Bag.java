@@ -100,63 +100,63 @@ public final class Bag {
   
   
   /**
-   * @return the directory that contains the payload files
+   * {@return the directory that contains the payload files}
    */
   public Path getDataDir(){
     return rootDir.resolve("data");
   }
   
   /**
-   * @return the directory that contains the tag files
+   * {@return the directory that contains the tag files}
    */
   public Path getTagFileDir(){
     return rootDir; //whenever .bagit comes around this will be very helpful
   }
   
   /**
-   * @return the bagit specification version this bag adheres to
+   * {@return the bagit specification version this bag adheres to}
    */
   public Version getVersion(){
     return version;
   }
 
   /**
-   * @return the manifests that make up the payload files
+   * {@return the manifests that make up the payload files}
    */
   public Set<Manifest> getPayLoadManifests() {
     return Collections.unmodifiableSet(payLoadManifests);
   }
 
   /**
-   * @return the manifests that make up the tag files
+   * {@return the manifests that make up the tag files}
    */
   public Set<Manifest> getTagManifests() {
     return Collections.unmodifiableSet(tagManifests);
   }
 
   /**
-   * @return files to fetch
+   * {@return files to fetch}
    */
   public List<FetchItem> getItemsToFetch() {
     return Collections.unmodifiableList(itemsToFetch);
   }
 
   /**
-   * @return the human readable information kept with a bag
+   * {@return the human readable information kept with a bag}
    */
   public Metadata getMetadata() {
     return metadata;
   }
 
   /**
-   * @return the file encoding of the tag files. You SHOULD be using {@link StandardCharsets#UTF_8}
+   * {@return the file encoding of the tag files. You SHOULD be using {@link StandardCharsets#UTF_8}}
    */
   public Charset getFileEncoding() {
     return fileEncoding;
   }
   
   /**
-   * @return the root directory of a bag, usually the folder name
+   * {@return the root directory of a bag, usually the folder name}
    */
   public Path getRootDir() {
     return rootDir;

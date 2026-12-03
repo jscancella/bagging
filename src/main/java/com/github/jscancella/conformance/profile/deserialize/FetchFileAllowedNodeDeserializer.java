@@ -18,6 +18,8 @@ public enum FetchFileAllowedNodeDeserializer {
   private static final Logger logger = LoggerFactory.getLogger(FetchFileAllowedNodeDeserializer.class);
   
   /**
+   * Reads the "Allow-Fetch.txt" node from bagit profile.
+   * 
    * @param node the json node to parse
    * @param builder the bagit profile builder
    */

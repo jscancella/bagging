@@ -19,6 +19,8 @@ public final class Version implements Comparable<Version>{
   private transient String cachedToString;
   
   /**
+   * Defines a specific version of the bagit specification.
+   * 
    * @param major the major version of the bagit specification
    * @param minor the minor version of the bagit specification
    */
@@ -29,21 +31,21 @@ public final class Version implements Comparable<Version>{
   }
   
   /**
-   * @return the latest version of the BagIt specification
+   * {@return the latest version of the BagIt specification}
    */
   public static Version LATEST_BAGIT_VERSION() {
     return VERSION_1_0();
   }
   
   /**
-   * @return the version that corresponds with version 1.0 of the specification
+   * {@return the version that corresponds with version 1.0 of the specification}
    */
   public static Version VERSION_1_0() {
     return new Version(1, 0);
   }
   
   /**
-   * @return the version that corresponds with version 0.95 of the specification. 0.95 was the last version where particular tag files were named differently than now 
+   * {@return the version that corresponds with version 0.95 of the specification. 0.95 was the last version where particular tag files were named differently than now}
    */
   public static Version VERSION_0_95() {
     return new Version(0, 95);
@@ -94,6 +96,8 @@ public final class Version implements Comparable<Version>{
   }
   
   /**
+   * Tests if this version is newer (later) than the supplied version.
+   * 
    * @param version the version to compare to
    * @return true if this version is newer than the supplied version
    */
@@ -102,6 +106,8 @@ public final class Version implements Comparable<Version>{
   }
   
   /**
+   * Tests if this version is the same (equal to) or newer (later) than the supplied version.
+   * 
    * @param version the version to compare to
    * @return  true if this version is same or newer than the supplied version
    */
@@ -110,6 +116,8 @@ public final class Version implements Comparable<Version>{
   }
   
   /**
+   * Tests if this version is older (earlier) than the supplied version.
+   * 
    * @param version the version to compare to
    * @return  true if this version is older than the supplied version
    */
@@ -118,6 +126,8 @@ public final class Version implements Comparable<Version>{
   }
   
   /**
+   * Tests if this version is the same (equal to) or older (earlier) than the supplied version.
+   * 
    * @param version the version to compare to
    * @return  true if this version is same or older than the supplied version
    */
@@ -126,14 +136,14 @@ public final class Version implements Comparable<Version>{
   }
 
   /**
-   * @return the major version
+   * {@return the major version}
    */
   public int getMajor() {
     return major;
   }
 
   /**
-   * @return the minor version
+   * {@return the minor version}
    */
   public int getMinor() {
     return minor;

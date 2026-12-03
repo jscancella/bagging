@@ -20,6 +20,8 @@ public enum BagitProfileNodeDeserializer {
   private static final Logger logger = LoggerFactory.getLogger(BagitProfileNodeDeserializer.class);
   
   /**
+   * Reads the "BagIt-Profile-Info" node from bagit profile.
+   * 
    * @param node the json node to parse
    * @param builder the bagit profile builder
    * @throws URISyntaxException is thrown if "BagIt-Profile-Identifier" is incorrect

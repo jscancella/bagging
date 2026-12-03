@@ -40,6 +40,13 @@ public final class BagBuilder {
   private Path rootDir;
 
   /**
+   * Create a bag using the builder pattern.
+   */
+  public BagBuilder(){
+    //intentionally left empty
+  }
+
+  /**
    * Set the bagit specification version
    * 
    * @param major major version

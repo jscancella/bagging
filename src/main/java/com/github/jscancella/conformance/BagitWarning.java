@@ -88,7 +88,7 @@ public enum BagitWarning {
   }
 
   /**
-   * @return get the human readable reason for while the bag has a warning
+   * {@return get the human readable reason for while the bag has a warning}
    */
   public String getReason() {
     return messages.getString(messageBundleKey);

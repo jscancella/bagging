@@ -1,7 +1,6 @@
 package com.github.jscancella.conformance.profile.deserialize;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 import java.util.ResourceBundle;
 import java.util.Map.Entry;
@@ -23,6 +22,8 @@ public enum BagInfoNodeDeserializer {
   private static final Logger logger = LoggerFactory.getLogger(BagInfoNodeDeserializer.class);
   
   /**
+   * Reads the optional "Bag-Info" node from the bagit profile.
+   * 
    * @param rootNode the json node to parse
    * @param builder the bagit profile builder
    */
@@ -31,10 +32,7 @@ public enum BagInfoNodeDeserializer {
     if(bagInfoNode != null && !(bagInfoNode instanceof NullNode)) {
       logger.debug(messages.getString("parsing_bag_info"));
       
-      final Iterator<Entry<String, JsonNode>> nodes = bagInfoNode.fields(); //stuck in java 6...
-      
-      while(nodes.hasNext()){
-        final Entry<String, JsonNode> node = nodes.next();
+      for(final Entry<String, JsonNode> node : bagInfoNode.properties()){
         final boolean isRequired = determineIsRequired(node);
         final boolean isRepeatable = determineIsRepeatable(node);
         final List<String> acceptableValues = determineAcceptableValues(node);

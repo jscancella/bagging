@@ -27,14 +27,14 @@ public final class Manifest {
   }
 
   /**
-   * @return the entries that this manifest specifies
+   * {@return the entries that this manifest specifies}
    */
   public List<ManifestEntry> getEntries() {
     return entries;
   }
 
   /**
-   * @return the bagit specification all lowercase name
+   * {@return the bagit specification all lowercase name}
    */
   public String getBagitAlgorithmName(){
     return bagitAlgorithmName;
@@ -73,6 +73,8 @@ public final class Manifest {
     private final List<ManifestEntry> entries;
     
     /**
+     * Use a builder pattern to create a bagit manifest.
+     * 
      * @param bagitAlgorithmName the bagit algorithm name
      */
     public ManifestBuilder(final String bagitAlgorithmName){
@@ -138,14 +140,14 @@ public final class Manifest {
     }
     
     /**
-     * @return the manifest
+     * {@return the manifest}
      */
     public Manifest build() {
       return new Manifest(algorithmName, entries);
     }
 
     /**
-     * @return the checksum algorithm name
+     * {@return the checksum algorithm name}
      */
     public String getAlgorithmName(){
       return algorithmName;

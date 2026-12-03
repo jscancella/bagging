@@ -39,14 +39,14 @@ public class DataDirIsEmptyChecker extends SimpleFileVisitor<Path> {
   }
   
   /**
-   * @return the nonZeroByteFiles
+   * {@return the nonZeroByteFiles}
    */
   public Set<Path> getNonZeroByteFiles() {
     return Collections.unmodifiableSet(nonZeroByteFiles);
   }
 
   /**
-   * @return the zeroByteFiles
+   * {@return the zeroByteFiles}
    */
   public Set<Path> getZeroByteFiles() {
     return Collections.unmodifiableSet(zeroByteFiles);

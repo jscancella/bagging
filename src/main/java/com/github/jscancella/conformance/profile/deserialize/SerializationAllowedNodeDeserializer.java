@@ -19,6 +19,8 @@ public enum SerializationAllowedNodeDeserializer {
   private static final Logger logger = LoggerFactory.getLogger(SerializationAllowedNodeDeserializer.class);
   
   /**
+   * Reads the "Serialization" node from bagit profile.
+   * 
    * @param node the json node to parse
    * @param builder the bagit profile builder
    */

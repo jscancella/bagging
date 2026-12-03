@@ -18,6 +18,8 @@ public enum ManifestTypesAllowedNodeDeserializer {
   private static final Logger logger = LoggerFactory.getLogger(ManifestTypesAllowedNodeDeserializer.class);
   
   /**
+   * Reads the "Manifests-Allowed" node from bagit profile.
+   * 
    * @param node the json node to parse
    * @param builder the bagit profile builder
    */

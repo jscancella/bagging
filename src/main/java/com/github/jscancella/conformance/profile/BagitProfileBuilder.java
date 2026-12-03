@@ -36,7 +36,14 @@ public class BagitProfileBuilder {
   private final List<String> tagFilesAllowed = new ArrayList<>(); //glob style, defaults to ["*"] which is all
   
   /**
-   * @return build the immuntable {@link BagitProfile}
+   * Create a bagit profile using a builder pattern.
+   */
+  public BagitProfileBuilder(){
+    //intentionally left blank
+  }
+
+  /**
+   * {@return build the immuntable {@link BagitProfile}}
    */
   public BagitProfile build() {
     return new BagitProfile(bagitProfileIdentifier, sourceOrganization, externalDescription, version, bagitProfileVersion, 
@@ -46,6 +53,8 @@ public class BagitProfileBuilder {
   }
   
   /**
+   * Define the bagit profile identifier.
+   * 
    * @param bagitProfileIdentifier the URI where the Profile file is available, and will have the same value as the "BagIt-Profile-Identifier" tag in bag-info.txt
    * @return this builder so that calls can be chained
    */
@@ -55,6 +64,8 @@ public class BagitProfileBuilder {
   }
   
   /**
+   * Define the source organization.
+   * 
    * @param sourceOrganization taken from the reserved tags defined in [RFC8493] section 2.2.2. 
    * @return this builder so that calls can be chained
    */
@@ -64,6 +75,8 @@ public class BagitProfileBuilder {
   }
   
   /**
+   * Define the external description.
+   * 
    * @param externalDescription taken from the reserved tags defined in [RFC8493] section 2.2.2. 
    * @return this builder so that calls can be chained
    */
@@ -73,6 +86,8 @@ public class BagitProfileBuilder {
   }
   
   /**
+   * Define the bagit version.
+   * 
    * @param version the version of the bagit profile specification. 
    * Since the tag was introduced after version [v1.1.0], any profile not explicitly defining BagIt-Profile-Version 
    * should be treated as conforming to version [1.1.0] of this specification.
@@ -84,6 +99,8 @@ public class BagitProfileBuilder {
   }
   
   /**
+   * Define the bagit profile version.
+   * 
    * @param bagitProfileVersion the version of this Profile
    * @return this builder so that calls can be chained
    */
@@ -93,6 +110,8 @@ public class BagitProfileBuilder {
   }
   
   /**
+   * Define the contact name.
+   * 
    * @param contactName as defined in [RFC8493] section 2.2.2
    * @return this builder so that calls can be chained
    */
@@ -102,6 +121,8 @@ public class BagitProfileBuilder {
   }
   
   /**
+   * Define the contact email address.
+   * 
    * @param contactEmail as defined in [RFC8493] section 2.2.2
    * @return this builder so that calls can be chained
    */
@@ -111,6 +132,8 @@ public class BagitProfileBuilder {
   }
   
   /**
+   * Define what the contact phone number.
+   * 
    * @param contactPhone as defined in [RFC8493] section 2.2.2
    * @return this builder so that calls can be chained
    */
@@ -132,6 +155,8 @@ public class BagitProfileBuilder {
   }
   
   /**
+   * Define which manifest type is required.
+   * 
    * @param manifestType Each manifest type in LIST is required
    * @return this builder so that calls can be chained
    */
@@ -141,6 +166,8 @@ public class BagitProfileBuilder {
   }
   
   /**
+   * Define which manifest type is allowed.
+   * 
    * @param manifestType If specified, only the manifest types in LIST are permitted
    * @return this builder so that calls can be chained
    */
@@ -150,6 +177,8 @@ public class BagitProfileBuilder {
   }
   
   /**
+   * Define if a fetch file is allowed.
+   * 
    * @param isAllowed is fetch.txt file is allowed within the bag?
    * @return this builder so that calls can be chained
    */
@@ -159,6 +188,8 @@ public class BagitProfileBuilder {
   }
   
   /**
+   * Define if a fetch file is required.
+   * 
    * @param isRequired is the fetch.txt file required to be within the bag?
    * @return this builder so that calls can be chained
    */
@@ -168,6 +199,8 @@ public class BagitProfileBuilder {
   }
   
   /**
+   * Define if the bag data directory must be empty.
+   * 
    * @param mustBeEmpty the data directory must be empty except for what is required for an archive
    * @return this builder so that calls can be chained
    */
@@ -177,6 +210,8 @@ public class BagitProfileBuilder {
   }
   
   /**
+   * Define if serialization is allowed, required, or forbidden.
+   * 
    * @param serialization Allow, forbid or require serialization of Bags
    * @return this builder so that calls can be chained
    */
@@ -186,6 +221,8 @@ public class BagitProfileBuilder {
   }
   
   /**
+   * Define which serialization format is allowed.
+   * 
    * @param type A MIME type that is acceptable as serialized formats
    * @return this builder so that calls can be chained
    */
@@ -195,6 +232,8 @@ public class BagitProfileBuilder {
   }
   
   /**
+   * Define which version is allowed.
+   * 
    * @param version A BagIt version number that will be accepted
    * @return this builder so that calls can be chained
    */
@@ -204,6 +243,8 @@ public class BagitProfileBuilder {
   }
   
   /**
+   * Defined a required tag manifest type.
+   * 
    * @param type Each tag manifest type in LIST is required
    * @return this builder so that calls can be chained
    */
@@ -213,6 +254,8 @@ public class BagitProfileBuilder {
   }
   
   /**
+   * Define a tag manifest type that is allowed.
+   * 
    * @param type If specified, only the tag manifest types in LIST are permitted
    * @return this builder so that calls can be chained
    */
@@ -222,6 +265,8 @@ public class BagitProfileBuilder {
   }
   
   /**
+   * Define a tag file that must be included in the bagit bag.
+   * 
    * @param file A tag file that must be included in a conformant Bag
    * @return this builder so that calls can be chained
    */
@@ -231,6 +276,8 @@ public class BagitProfileBuilder {
   }
   
   /**
+   * Define a tag file that is allowed to be included in the bagit bag.
+   * 
    * @param file A tag file that MAY be included in a conformant Bag
    * @return this builder so that calls can be chained
    */
@@ -240,63 +287,63 @@ public class BagitProfileBuilder {
   }
 
   /**
-   * @return the current list of manifest types that are required
+   * {@return the current list of manifest types that are required}
    */
   public List<String> getManifestTypesRequired(){
     return new ArrayList<>(manifestTypesRequired);
   }
 
   /**
-   * @return if fetch files are currently allowed
+   * {@return if fetch files are currently allowed}
    */
   public boolean isFetchAllowed(){
     return fetchFileAllowed;
   }
   
   /**
-   * @return if fetch files are currently required
+   * {@return if fetch files are currently required}
    */
   public boolean isFetchRequired(){
     return fetchFileRequired;
   }
   
   /**
-   * @return if data dir is currently required to be empty
+   * {@return if data dir is currently required to be empty}
    */
   public boolean isDataDirEmpty(){
     return dataDirMustBeEmpty;
   }
 
   /**
-   * @return the type of serialization that is currently configured
+   * {@return the type of serialization that is currently configured}
    */
   public Serialization getSerializationType(){
     return serialization;
   }
 
   /**
-   * @return the list of acceptable MIME types currently configured
+   * {@return the list of acceptable MIME types currently configured}
    */
   public List<String> getAcceptableMIMETypes(){
     return new ArrayList<>(acceptableMIMESerializationTypes);
   }
 
   /**
-   * @return the list of acceptable bagit versions that are currently configured
+   * {@return the list of acceptable bagit versions that are currently configured}
    */
   public List<String> getAcceptableBagitVersions(){
     return new ArrayList<>(acceptableBagitVersions);
   }
 
   /**
-   * @return the tag manifest types that are required that are currently configured
+   * {@return the tag manifest types that are required that are currently configured}
    */
   public List<String> getTagManifestTypesRequired(){
     return new ArrayList<>(tagManifestTypesRequired);
   }
 
   /**
-   * @return the tag files that are required that are currently configured
+   * {@return the tag files that are required that are currently configured}
    */
   public List<String> getTagFilesRequired(){
     return new ArrayList<>(tagFilesRequired);

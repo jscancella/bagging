@@ -29,6 +29,7 @@ public final class FetchItem {
   private transient String cachedString;
   
   /**
+   * Represents an item to be fetched into the bagit bag.
    * 
    * @param uri the {@link URI} of the file
    * @param length the file length in bytes, -1 or null to not specify the length
@@ -67,21 +68,21 @@ public final class FetchItem {
   }
 
   /**
-   * @return the URI part of a fetch item
+   * {@return the URI part of a fetch item}
    */
   public URI getUri() {
     return uri;
   }
 
   /**
-   * @return the length in bytes of the file
+   * {@return the length in bytes of the file}
    */
   public Long getLength() {
     return length;
   }
 
   /**
-   * @return the path in the bag it should be downloaded to
+   * {@return the path in the bag it should be downloaded to}
    */
   public Path getPath() {
     return path;
