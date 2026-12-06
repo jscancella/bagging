@@ -2,6 +2,8 @@ plugins {
   id 'java-library'
   id 'jacoco'
   id 'pmd'
+  id 'maven-publish'
+  id 'signing'
   id 'com.github.spotbugs' version '6.5.15'
   id 'de.aaschmid.cpd' version '3.5'
   id 'com.dorongold.task-tree' version '4.0.1'
@@ -232,4 +234,98 @@ tasks.named('check') {
     tasks.named('jacocoTestCoverageVerification'),
     tasks.named('javadoc'),
     tasks.named('checkMessageBundle')
+}
+
+// -----------------------------------------------------
+// package and sign for upload to maven central
+// -----------------------------------------------------
+publishing {
+  publications {
+    mavenJava(MavenPublication) {
+      group = 'com.github.jscancella'
+      artifactId = 'bagging'
+      version = project.version
+  
+      from components.java
+  
+      pom {
+        name = 'bagging'
+        description = 'This is a software library intended to support the creation, manipulation, and validation of "bags" from the bagit specification. It currently supports version 0.93 through 1.0.'
+        url = 'https://github.com/jscancella/bagging'
+        licenses {
+          license {
+              name = 'AGPL-V3'
+              url = 'https://github.com/jscancella/bagging/blob/master/LICENSE.txt'
+          }
+        }
+        developers {
+          developer {
+            id = 'blacksmithforlife'
+            name = 'John Scancella'
+            email = 'john.scancella@gmail.com'
+          }
+        }
+        scm {
+          connection = 'scm:git:https://github.com/jscancella/bagging'
+          developerConnection = 'scm:git:ssh://github.com/jscancella/bagging'
+          url = 'https://github.com/jscancella/bagging'
+        }
+      }
+    }
+  }
+}
+
+tasks.withType(GenerateMavenPom).configureEach {
+    destination = layout.buildDirectory.file("publications/mavenJava/bagging-${version}.pom").get().asFile
+}
+
+//maven central requires signed artifacts
+signing {
+  sign publishing.publications.mavenJava
+}
+
+//generate the md5 and sha1 required hashes
+tasks.register('generateChecksums') {
+  group = 'publishing'
+  description = 'generates the checksums needed for upload to maven central'
+  dependsOn signMavenJavaPublication //implicitly depend on jar, sourcesJar, javadocJar, generatePomFileForMavenJavaPublication
+
+  inputs.files(
+    fileTree(layout.buildDirectory.dir('libs')) { exclude '*.md5', '*.sha1', '*.asc' },
+    fileTree(layout.buildDirectory.dir('publications/mavenJava')) { include 'pom*.xml', '*.pom' }
+  )
+  outputs.files({
+    inputs.files.collectMany { f -> ["${f.path}.md5", "${f.path}.sha1"] }
+  })
+
+  doLast {
+    inputs.files.each{ artifact ->
+      ant.checksum(file: artifact, algorithm: 'MD5', fileext: '.md5')
+      ant.checksum(file: artifact, algorithm: 'SHA-1', fileext: '.sha1')
+    }
+  }
+}
+
+tasks.register('packageReleaseForMavenCentral', Zip) {
+  group = 'publishing'
+  description = 'generates the zip in the specific directory layout needed for upload to maven central'
+  dependsOn generateChecksums //implicitly depend on other tasks
+
+  archiveFileName = "bagging-${version}.zip"
+  destinationDirectory = layout.buildDirectory.dir('distributions')
+
+  into("com/github/jscancella/bagging/${version}") {
+    from(layout.buildDirectory.dir('libs')) {
+      include "*${version}*.jar*"
+    }
+
+    from(layout.buildDirectory.dir('publications/mavenJava')) {
+      include "*${version}.pom*"
+    }
+  }
+}
+
+//wire up the maven central dependencies so it creates the upload package when building
+tasks.named('build') {
+  dependsOn tasks.named('packageReleaseForMavenCentral')
 }

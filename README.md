@@ -269,8 +269,26 @@ cloned into the `bagit-conformance-suite` directory of this repository; refreshi
 * Before submitting a pull request run `./gradlew clean check` and check there are no errors.
 
 #### Building a release
-The version number is supplied at build time with `-Pversion="<VERSION YOU ARE CALLING THIS
-RELEASE>"`; without it the build defaults to `0.0.0-SNAPSHOT`.
+Make sure you have setup your `gradle.properties` file and have distributed your gpg key
+* install gnupg
+* generate a key `gpg --full-generate-key`
+* export your key `gpg --export-secret-keys -o C:\Users\John\secring.gpg`
+* upload your key to various keyservers
+  * `gpg --keyserver hkp://pool.sks-keyservers.net --send-keys DF5644DC`
+  * `gpg --keyserver http://keyserver.ubuntu.com --send-keys DF5644DC`
+  * `gpg --keyserver https://keys.openpgp.org --send-keys DF5644DC`
+  * `gpg --keyserver http://pgp.mit.edu --send-keys DF5644DC`
+* setup your `~/.gradle/gradle.properties file`
+```
+signing.keyId=<LAST 8 NUMBERS of ID>
+signing.password=<PASSWORD YOU USED DURING CREATION>
+signing.secretKeyRingFile=C:\\Users\\John\\secring.gpg
+```
+
+* Now package for uploading the new version by running: `./gradlew.bat packageReleaseForMavenCentral -Pversion=foo`
+  The version number is supplied at build time with `-Pversion="<VERSION YOU ARE CALLING THIS RELEASE>"`; without it the build defaults to `0.0.0-SNAPSHOT`.
+* Sign in to https://central.sonatype.com/publishing/namespaces and click the `Publish Component` button and upload the zip file you created (should be `build\distributions`)
+
 
 ## Roadmap for this library
 * Maintain interoperability with the [BagIt specification](https://tools.ietf.org/html/rfc8493).
