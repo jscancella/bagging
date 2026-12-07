@@ -6,7 +6,7 @@ plugins {
   id 'signing'
   id 'com.github.spotbugs' version '6.5.15'
   id 'de.aaschmid.cpd' version '3.5'
-  id 'com.dorongold.task-tree' version '4.0.1'
+  id 'com.dorongold.task-tree' version '4.0.2'
 }
 
 group = 'com.github.jscancella'
@@ -25,9 +25,9 @@ repositories {
 }
 
 dependencies {
-  implementation 'org.slf4j:slf4j-api:2.0.17'
-  implementation 'com.fasterxml.jackson.core:jackson-core:2.21.3'
-  implementation 'com.fasterxml.jackson.core:jackson-databind:2.21.3'
+  implementation 'org.slf4j:slf4j-api:2.0.20'
+  implementation 'com.fasterxml.jackson.core:jackson-core:2.23.0'
+  implementation 'com.fasterxml.jackson.core:jackson-databind:2.23.0'
 
   testImplementation 'org.bouncycastle:bcprov-jdk15on:1.70'
 }
@@ -48,7 +48,7 @@ testing {
 
       dependencies {
         // Every suite needs an slf4j binding or its log output silently vanishes.
-        runtimeOnly 'ch.qos.logback:logback-classic:1.5.32'
+        runtimeOnly 'ch.qos.logback:logback-classic:1.6.8'
       }
     }
 
@@ -59,7 +59,7 @@ testing {
 
         // slf4j-api is an `implementation` dependency of main, so `project()` does not
         // put it on this compile classpath, and BagitSuiteComplanceTest logs directly.
-        implementation 'org.slf4j:slf4j-api:2.0.17'
+        implementation 'org.slf4j:slf4j-api:2.0.20'
       }
       targets.all {
         testTask.configure {
