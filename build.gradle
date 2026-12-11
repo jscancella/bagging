@@ -5,7 +5,7 @@ plugins {
   id 'maven-publish'
   id 'signing'
   id 'com.github.spotbugs' version '6.5.15'
-  id 'de.aaschmid.cpd' version '3.5'
+  id 'de.aaschmid.cpd' version '4.0'
   id 'com.dorongold.task-tree' version '4.0.2'
 }
 
